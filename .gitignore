@@ -1,0 +1,18 @@
+# Keep captures, originals and third-party archives out of the public tree.
+/private/
+/originals/
+/downloads/
+*.log
+*.sal
+*.vcd
+*.sr
+*.pcap*
+*.bin
+*.img
+*.tar
+*.tar.*
+*.zip
+*.bundle
+__pycache__/
+.DS_Store
+Thumbs.db

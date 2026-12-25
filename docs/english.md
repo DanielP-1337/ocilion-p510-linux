@@ -1,0 +1,29 @@
+# Ocilion P510 UHD and EKT DIN4805vOCL
+
+[Deutsch](../README.md) · [Board photos](hardware.md) · [Source analysis](Ocilion_P510_Quellenanalyse.md) · [MIT](../LICENSE)
+
+Can an M-net TVplus P510 run a custom Linux kernel from microSD while leaving internal storage untouched? The eventual goal is to reuse the box with Home Assistant, for example as a local HDMI dashboard.
+
+**25 December 2026** · We have no verified custom microSD boot, working image, serial capture or confirmed UART pinout for this board. Reports that identify both the board revision and the source of the running kernel would be particularly useful.
+
+| [Top](../images/p510-front.webp) | [Board ID](../images/p510-detail.webp) | [Bottom](../images/p510-back.webp) |
+|:---:|:---:|:---:|
+| [![Top of P510 board](../images/p510-front.webp)](../images/p510-front.webp) | [![DIN4805vOCL silkscreen](../images/p510-detail.webp)](../images/p510-detail.webp) | [![Underside with device label redacted](../images/p510-back.webp)](../images/p510-back.webp) |
+
+## Hardware and software evidence
+
+The board reads `DIN4805vOCL` and `20210709`. [Ocilion](https://ocilion.com/assets/files/ocilion-P510_EN.pdf) lists an MT5251A, four Cortex-A55 cores, Mali-G52 graphics, 2 GB DDR4 and 8 GB eMMC. The heatsink covers the SoC. The exact chip and storage on this unit still need independent confirmation. The [EKT DIN4805v specification](https://manuals.plus/m/3be4f2e4393c0f9eb41f1a1c9753744fcf83e5edd4628004ffa5291ff491f77a) lists a different flash configuration.
+
+[M-net's manual, page 6](https://www.m-net.de/fileadmin/Service/Downloads/Konfigurationsanleitungen___Handbuecher/Handbuch_M-net_TVplus-Box_Modell_P510.pdf#page=6) reserves the slot for service or operator-directed use. Card detection, checking for updates and mounting a filesystem do not establish where the kernel came from.
+
+The [Ocilion source downloads](https://ocilion.com/compliance) include a Linux 4.4.35 archive matching kernel.org and a partial U-Boot v2015.04 tree. The latter includes a Samsung SMDK2410 configuration and build changes pointing to `mkimage`. Neither archive supplies the P510 boot order. The [offline checker](../tools/check_sources.py) reproduces the [inventory](source-inventory.json) from the three archives linked in the [analysis](Ocilion_P510_Quellenanalyse.md).
+
+## First measurement
+
+[![Board underside with TP24, TP23, TP22 and contacts D1 to D4](../images/uart-back.png)](../measurements/P510_UART_Rueckseite.pdf)
+
+Keep the HDMI connector at the top. On the underside, D1 through D4 identify the four square openings in the black socket, top to bottom. Row C is the separate, offset row of empty plated holes. TP24, TP23 and TP22 are immediately to the left of D. The [rear worksheet](../measurements/P510_UART_Rueckseite.pdf) and [front worksheet](../measurements/P510_UART_Messblatt.pdf) show the exact positions.
+
+Disconnect all cables and verify that the board is unpowered before checking resistance. Confirm ground and determine the signal voltage with a scope before attaching any receiver. Connect only ground and a compatible receiver input to the suspected board TX with the box turned off. Leave adapter TX and VCC disconnected. [EKT's example](https://developers.ekt-digital.com/development/connection/) uses 115200 baud, 8N1, no flow control on a different box. Treat that as a starting hypothesis.
+
+Please share only redacted observations. Remove serial numbers, barcodes, MAC addresses, credentials and subscriber information from photos and logs.

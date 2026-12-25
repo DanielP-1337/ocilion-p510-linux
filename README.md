@@ -1,0 +1,39 @@
+# Ocilion P510 UHD · Linux von microSD?
+
+[English summary](docs/english.md) · [Hardware](docs/hardware.md) · [Quellenanalyse](docs/Ocilion_P510_Quellenanalyse.md) · [Messplan](docs/uart.md) · [MIT](LICENSE)
+
+Lässt sich die **M-net TVplus P510** mit der Platinenkennung **DIN4805vOCL** von einer microSD-Karte starten und für Home Assistant weiterverwenden? Ziel ist ein eigener Linux-Kernel, bei dem der interne Speicher unverändert bleibt.
+
+**Stand vom 25. Dezember 2026** · Für diese Platine liegt bisher kein nachvollziehbarer Nachweis eines eigenen Kernelstarts von microSD vor. Es gibt noch keinen Bootlog, kein bestätigtes UART-Pinout und kein getestetes Image. Hier sind die überprüfbaren Befunde und die offenen Messungen dokumentiert.
+
+| [Oberseite](images/p510-front.webp) | [Platinenkennung](images/p510-detail.webp) | [Unterseite](images/p510-back.webp) |
+|:---:|:---:|:---:|
+| [![Oberseite mit microSD-Slot links und Kühlkörper](images/p510-front.webp)](images/p510-front.webp) | [![DIN4805vOCL und 20210709 neben dem Kühlkörper](images/p510-detail.webp)](images/p510-detail.webp) | [![Unterseite mit Abschirmung und vierpoliger Buchse unten rechts](images/p510-back.webp)](images/p510-back.webp) |
+
+## Was wir wissen
+
+| Frage | Befund | Beleg |
+|---|---|---|
+| Welche Platine liegt vor? | Die Aufdrucke zeigen `DIN4805vOCL` und `20210709`. Die Modellfamilie EKT DIN4805v ist ein Anhaltspunkt für die Suche. | [Fotos und Varianten](docs/hardware.md) |
+| Welcher SoC ist zu erwarten? | Ocilion nennt den MT5251A mit vier Cortex-A55-Kernen. Der Kühlkörper verdeckt die Chipbeschriftung dieses Geräts. | [P510-Datenblatt](https://ocilion.com/assets/files/ocilion-P510_EN.pdf) |
+| Was kann der Kartenschacht? | M-net nennt Servicezwecke. Ob die frühe Firmware einen eigenen Kernel von der Karte lädt, ist offen. | [M-net-Handbuch, S. 6](https://www.m-net.de/fileadmin/Service/Downloads/Konfigurationsanleitungen___Handbuecher/Handbuch_M-net_TVplus-Box_Modell_P510.pdf#page=6) |
+| Was liefern die veröffentlichten Quellen? | Das Linux-Archiv stimmt mit 4.4.35 von kernel.org überein. Das Fastboot-Archiv enthält einen U-Boot-Auszug mit Hinweisen auf das Werkzeug `mkimage`. Eine passende Boardkonfiguration fehlt. | [Vergleich und Prüfsummen](docs/Ocilion_P510_Quellenanalyse.md) |
+| Wo zuerst messen? | Die vierpolige schwarze Buchse **D** unten rechts auf der Rückseite ist der erste Kandidat. Lage und Form ähneln dem Anschluss an einem anderen EKT-Modell. | [Kontaktplan und Messfolge](docs/uart.md) |
+
+## Nächster Versuch
+
+[![Unterseite der P510 mit den drei Testpunkten und den Kontakten D1 bis D4](images/uart-back.png)](measurements/P510_UART_Rueckseite.pdf)
+
+1. Im [Messblatt zur Rückseite](measurements/P510_UART_Rueckseite.pdf) die Widerstände von D1 bis D4 gegen den bestätigten DC-Minuspol und gegen TP24, TP23 und TP22 eintragen. Dazu alle Kabel abziehen und Spannungsfreiheit prüfen.
+2. Beim Kaltstart mit einem Oszilloskop nach seriellen Daten suchen. Den Logikpegel vor dem Anschluss eines Empfängers messen. Das [Messblatt zur Oberseite](measurements/P510_UART_Messblatt.pdf) zeigt die weiteren Kandidaten A bis C.
+3. Eine lesbare Startausgabe anhand der [Kriterien für einen microSD-Start](docs/boot.md) bewerten. Eine Meldung über einen Kartenleser allein lässt die Herkunft des Kernels offen.
+
+Die beiden PDF-Formulare lassen sich nach dem Herunterladen in einem PDF-Reader ausfüllen. Die Buchstaben A bis D und die Kontaktnummern beziehen sich ausschließlich auf die Fotos.
+
+## Mitmachen
+
+Hilfreich sind Messungen mit Platinenaufdruck, Firmwarestand, Bezugspunkt und anonymisiertem Logauszug. Eine [Vorlage](measurements/Protokoll.md) hält Versuchsaufbau und Beobachtung getrennt. Bitte vor dem Teilen Seriennummern, Barcodes, MAC-Adressen, Zugangsdaten und personenbezogene Angaben entfernen. Rohdateien können lokal unter `private/` bleiben.
+
+## Lizenz
+
+Die eigenen Texte, Fotos, Messblätter und das Prüfskript stehen unter der [MIT-Lizenz](LICENSE). Verlinkte Herstellerunterlagen, Zeichnungen und Quellarchive unterliegen ihren jeweiligen Lizenzen. Dies ist ein unabhängiges Community-Projekt.

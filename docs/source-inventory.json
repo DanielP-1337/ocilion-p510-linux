@@ -1,0 +1,42 @@
+{
+  "fastboot_vs_u_boot": {
+    "common": 5807,
+    "different": [
+      "Makefile",
+      "snapshot.commit",
+      "tools/Makefile"
+    ],
+    "identical": 5804,
+    "selected_missing_modules": [
+      "common/spl/spl_mmc.c",
+      "common/cmd_mmc.c",
+      "drivers/mmc/mmc.c",
+      "common/cmd_fastboot.c",
+      "drivers/usb/gadget/f_fastboot.c"
+    ],
+    "upstream_only": 4460,
+    "vendor_only": 44
+  },
+  "inputs": {
+    "fastboot.tar.bz2": {
+      "bytes": 5239760,
+      "c_files": 62,
+      "files": 5851,
+      "model_match_paths": [],
+      "sha256": "2227800d4704cd27f4a3228685c929f348c390f0b28466aa7d3c4a14589d3475"
+    },
+    "linux-4.4.35.tar.gz": {
+      "bytes": 133000899,
+      "c_files": 22237,
+      "files": 52202,
+      "model_match_paths": [],
+      "sha256": "08bdf20a689437c1543d15c8d8982dcaefa0c1326dfbc0e818451b10d2c83fd8"
+    },
+    "u-boot-2015.04.tar.gz": {
+      "bytes": 11988442,
+      "c_files": 3145,
+      "files": 10267,
+      "sha256": "b7cc9d61eb958ed794918aef72a92f07f41315c164cd9ace5a6ca18e3db4b0e1"
+    }
+  }
+}
