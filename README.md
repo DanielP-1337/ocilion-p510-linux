@@ -24,7 +24,7 @@ Lässt sich die **M-net TVplus P510** mit der Platinenkennung **DIN4805vOCL** vo
 
 Für den Startdialog ist **OK** der erste Test. Ocilion gibt dafür RC-5 mit 36 kHz, Adresse `0x0A` und Befehl `0x57` an. Die [Tabelle mit allen 41 IR-Codes](docs/ir-codes.md) enthält auch die Nummern aus der Herstellerzeichnung.
 
-Die [ESPHome-Anleitung mit Schaltplan](esphome/README.md) zeigt den Aufbau mit einem ESP32 oder ESP8266 und einer IR-LED. Beide Konfigurationen wurden mit ESPHome 2026.12.2 kompiliert. Der Test am Gerät steht aus.
+Am [XIAO ESP32C3](esphome/p510-xiao-esp32c3.yaml) reicht für einen ersten Test im Nahbereich eine IR-LED mit 330 Ω Vorwiderstand an D1 (GPIO3). Der [Schaltplan](images/p510-ir-treiber.svg) zeigt auch den Treiber mit **BC337 oder BC547** für den XIAO, den klassischen ESP32 und den ESP8266 D1 mini. Die [ESPHome-Anleitung](esphome/README.md) führt durch Einrichtung und Test. Alle drei Konfigurationen wurden mit ESPHome 2026.12.2 kompiliert. Der Test an der Box steht aus.
 
 ## Nächster Versuch zum Bootvorgang
 

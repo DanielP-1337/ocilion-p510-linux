@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="595" viewBox="0 0 1040 595" role="img" aria-labelledby="title description">
-  <title id="title">Infrarotsender für die P510 mit einem BC337</title>
-  <desc id="description">3,3 Volt über 220 Ohm zur Anode der IR-LED. Kathode an den Kollektor. Emitter an Masse. GPIO23 am ESP32 oder GPIO4 am D1 mini über 2,2 Kiloohm an die Basis. 10 Kiloohm zwischen Basis und Masse.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="843" viewBox="0 0 1040 843" role="img" aria-labelledby="title description">
+  <title id="title">IR-Sender für die P510 · Direktbetrieb am XIAO ESP32C3 und Treiber mit BC337 oder BC547</title>
+  <desc id="description">Eine Schaltung wählen. A verbindet D1 (GPIO3) am XIAO ESP32C3 über 330 Ohm mit der LED-Anode und die Kathode mit XIAO-GND. B verwendet einen BC337 oder BC547. 3,3 Volt über 220 Ohm zur Anode der IR-LED. Kathode an den Kollektor. Emitter an Masse. GPIO3 am XIAO ESP32C3, GPIO23 am klassischen ESP32 oder GPIO4 am D1 mini über 2,2 Kiloohm an die Basis. 10 Kiloohm zwischen Basis und Masse.</desc>
   <style>
     text { font-family: "DejaVu Sans", sans-serif; font-size: 19px; fill: #112e40 }
     .big { font-size: 27px; font-weight: bold }
@@ -11,17 +11,40 @@
     .supply { stroke: #ad4318 }
     .signal { stroke: #00756c }
   </style>
-  <rect x="1" y="1" width="1038" height="593" rx="14" fill="#ffffff" stroke="#bfd0d8" stroke-width="2"/>
+  <rect x="1" y="1" width="1038" height="841" rx="14" fill="#ffffff" stroke="#bfd0d8" stroke-width="2"/>
   <text class="big" x="42" y="50">P510 · IR-Sender mit 3,3 V</text>
   <text class="label" x="995" y="49" text-anchor="end" style="fill:#00756c">RC-5 · 36 kHz</text>
-  <path stroke="#dbe5e9" stroke-width="2" d="M42 75H998"/>
+  <path stroke="#dbe5e9" stroke-width="2" d="M42 75H998 M42 276H998"/>
+  <text class="label" x="42" y="114">A · Direktbetrieb am XIAO ESP32C3</text>
+  <text class="note" text-anchor="end" x="998" y="114">Nur A oder B aufbauen</text>
+  <rect x="42" y="145" width="272" height="94" rx="12" fill="#eef5f7" stroke="#aec4ce" stroke-width="2"/>
+  <text class="note" x="284" y="174" text-anchor="end">XIAO ESP32C3</text>
+  <text class="label" x="284" y="205" text-anchor="end" style="fill:#00756c">D1 · GPIO3</text>
+  <g class="wire">
+    <path class="signal" d="M314 193H388 M490 193H624"/>
+    <rect class="pin" x="388" y="180" width="102" height="26"/>
+    <path d="M624 172V214L666 193Z M666 171V215 M666 193H878V213"/>
+    <path class="signal" d="M655 158L685 134 M672 134H685L682 147 M675 168L705 144 M692 144H705L702 157"/>
+    <path d="M857 213H899 M865 222H891 M873 231H883"/>
+  </g>
+  <circle class="pin signal" cx="314" cy="193" r="6"/>
+  <text class="label" text-anchor="middle" x="439" y="162">330 Ω</text>
+  <text class="label" text-anchor="end" x="624" y="162">IR-LED</text>
+  <text class="note" text-anchor="end" x="624" y="241">Anode (+)</text>
+  <text class="note" x="666" y="241">Kathode (−)</text>
+  <text class="label" x="918" y="220">GND</text>
+  <text class="label" x="42" y="316">B · Transistortreiber mit BC337 oder BC547</text>
+  <g transform="translate(0 248)">
   <rect x="42" y="99" width="272" height="436" rx="12" fill="#eef5f7" stroke="#aec4ce" stroke-width="2"/>
   <g text-anchor="end">
     <text class="label" x="284" y="138" style="fill:#ad4318">3V3</text>
-    <text class="label" x="284" y="290">ESP32 · GPIO23</text>
-    <text class="note" x="284" y="317">oder</text>
-    <text class="label" x="284" y="345">D1 mini · GPIO4 (D2)</text>
-    <text class="note" x="284" y="385" style="fill:#00756c">IR-Ausgang</text>
+    <text class="note" x="284" y="178">XIAO ESP32C3</text>
+    <text class="label" x="284" y="202">D1 · GPIO3</text>
+    <text class="note" x="284" y="234">Klassischer ESP32</text>
+    <text class="label" x="284" y="258">GPIO23</text>
+    <text class="note" x="284" y="290">D1 mini</text>
+    <text class="label" x="284" y="314">D2 · GPIO4</text>
+    <text class="label" x="284" y="367" style="fill:#00756c">IR-Ausgang</text>
     <text class="label" x="284" y="511">GND</text>
   </g>
   <g class="wire">
@@ -53,10 +76,12 @@
   <text class="label" x="841" y="266">IR-LED</text>
   <text text-anchor="end" class="note" x="704" y="245">Anode (+)</text>
   <text text-anchor="end" class="note" x="704" y="282">Kathode (−)</text>
-  <text class="label" x="790" y="359">Q1 · BC337</text>
-  <text class="note" x="790" y="386">NPN</text>
+  <text class="note" x="790" y="337">Q1 · NPN</text>
+  <text class="label" x="790" y="365">BC337 oder BC547</text>
+  <text class="note" x="790" y="391">BC547A, B oder C</text>
   <text class="note" x="645" y="349">B</text>
   <text class="note" x="761" y="317">C</text>
   <text class="note" x="761" y="423">E</text>
   <text x="42" y="572" class="note">Vor dem Verdrahten die Pinfolge des Transistors prüfen. Die P510 empfängt das Signal optisch.</text>
+  </g>
 </svg>

@@ -1,0 +1,32 @@
+# Seeed Studio XIAO ESP32C3. D1 = GPIO3, aktiv HIGH für beide Schaltungen.
+esphome:
+  name: p510-ir-xiao-esp32c3
+  friendly_name: "P510 IR XIAO ESP32C3"
+
+esp32:
+  board: seeed_xiao_esp32c3
+  framework:
+    type: esp-idf
+
+remote_transmitter:
+  id: p510_tx
+  pin: GPIO3
+  carrier_duty_percent: 50%
+  non_blocking: true
+
+packages:
+  remote: !include packages/p510-ir.yaml
+
+logger:
+
+api:
+  encryption:
+    key: !secret p510_xiao_esp32c3_key
+
+ota:
+  - platform: esphome
+    encryption:
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password

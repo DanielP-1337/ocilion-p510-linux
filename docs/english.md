@@ -20,7 +20,9 @@ The [Ocilion source downloads](https://ocilion.com/compliance) include a Linux 4
 
 ## Infrared remote for Home Assistant
 
-The [41 RC-5 commands](ir-codes.md) include **OK** (address `0x0A`, command `0x57`, 36 kHz) for the initial remote control prompt. The [wiring and installation guide](../esphome/README.md) describes the IR LED driver. Both the [classic ESP32](../esphome/p510-esp32.yaml) and [ESP8266 D1 mini](../esphome/p510-esp8266.yaml) configurations need the same [button package](../esphome/packages/p510-ir.yaml) under `packages/`. Both builds passed with ESPHome 2026.12.2. The physical receiver and the salvaged Tesvor X500 LED still need testing.
+The [41 RC-5 commands](ir-codes.md) include **OK** (address `0x0A`, command `0x57`, 36 kHz) for the initial remote control prompt. The [XIAO ESP32C3](../esphome/p510-xiao-esp32c3.yaml), [classic ESP32](../esphome/p510-esp32.yaml) and [ESP8266 D1 mini](../esphome/p510-esp8266.yaml) configurations share one [button package](../esphome/packages/p510-ir.yaml) under `packages/`.
+
+For a close-range test, connect XIAO D1 (GPIO3) through a 330 Ω resistor to the IR LED anode. Connect its cathode to XIAO GND. All three boards can use the **BC337 or BC547** driver shown in the [schematic](../images/p510-ir-treiber.svg). Choose one circuit and keep the P510 electrically separate. The [setup guide](../esphome/README.md) covers installation and testing. All three builds passed with ESPHome 2026.12.2. The receiver and the salvaged Tesvor X500 LED still need a physical test.
 
 ## First multimeter readings
 
