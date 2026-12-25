@@ -1,6 +1,6 @@
 # Ocilion P510 UHD · Linux von microSD?
 
-[English summary](docs/english.md) · [Hardware](docs/hardware.md) · [Quellenanalyse](docs/Ocilion_P510_Quellenanalyse.md) · [Messplan](docs/uart.md) · [PulseView](docs/pulseview.md) · [MIT](LICENSE)
+[English summary](docs/english.md) · [Hardware](docs/hardware.md) · [IR-Codes](docs/ir-codes.md) · [ESPHome](esphome/README.md) · [Quellenanalyse](docs/Ocilion_P510_Quellenanalyse.md) · [Messplan](docs/uart.md) · [PulseView](docs/pulseview.md) · [MIT](LICENSE)
 
 Lässt sich die **M-net TVplus P510** mit der Platinenkennung **DIN4805vOCL** von einer microSD-Karte starten und für Home Assistant weiterverwenden? Ziel ist ein eigener Linux-Kernel, bei dem der interne Speicher unverändert bleibt.
 
@@ -20,7 +20,13 @@ Lässt sich die **M-net TVplus P510** mit der Platinenkennung **DIN4805vOCL** vo
 | Was liefern die veröffentlichten Quellen? | Das Linux-Archiv stimmt mit 4.4.35 von kernel.org überein. Das Fastboot-Archiv enthält einen U-Boot-Auszug mit Hinweisen auf das Werkzeug `mkimage`. Eine passende Boardkonfiguration fehlt. | [Vergleich und Prüfsummen](docs/Ocilion_P510_Quellenanalyse.md) |
 | Was wurde an Buchse D gemessen? | **D1 und D4** liegen auf Masse (TP24). An **D2 (TP23)** und **D3 (TP22)** zeigte das Multimeter jeweils konstant **3,29 V** an. Die Signalfunktionen sind offen. | [Messung 01 mit Zuordnung zu C1–C4](measurements/01-multimeter.md) |
 
-## Nächster Versuch
+## P510 ohne Originalfernbedienung bedienen
+
+Für den Startdialog ist **OK** der erste Test. Ocilion gibt dafür RC-5 mit 36 kHz, Adresse `0x0A` und Befehl `0x57` an. Die [Tabelle mit allen 41 IR-Codes](docs/ir-codes.md) enthält auch die Nummern aus der Herstellerzeichnung.
+
+Die [ESPHome-Anleitung mit Schaltplan](esphome/README.md) zeigt den Aufbau mit einem ESP32 oder ESP8266 und einer IR-LED. Beide Konfigurationen wurden mit ESPHome 2026.12.2 kompiliert. Der Test am Gerät steht aus.
+
+## Nächster Versuch zum Bootvorgang
 
 [![Unterseite der P510 mit den drei Testpunkten und den Kontakten D1 bis D4](images/uart-back.png)](measurements/P510_UART_Rueckseite.pdf)
 

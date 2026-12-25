@@ -1,0 +1,295 @@
+# Ocilion P510 · RC-5 mit 36 kHz. Die Nummern entsprechen den Tasten im Herstellerbild.
+# https://ocilion.com/assets/files/RC5-Codes_RG_1_0_de.pdf (Seite 2)
+# Der IR-Sender p510_tx ist in der jeweiligen Board-Datei definiert.
+button:
+  # Navigation und Start
+  - platform: template
+    id: p510_ok
+    name: "OK"
+    icon: mdi:check-circle-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x57}
+
+  - platform: template
+    id: p510_up
+    name: "Hoch"
+    icon: mdi:arrow-up
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x50}
+
+  - platform: template
+    id: p510_down
+    name: "Runter"
+    icon: mdi:arrow-down
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x51}
+
+  - platform: template
+    id: p510_left
+    name: "Links"
+    icon: mdi:arrow-left
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x55}
+
+  - platform: template
+    id: p510_right
+    name: "Rechts"
+    icon: mdi:arrow-right
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x56}
+
+  - platform: template
+    id: p510_back
+    name: "Zurück"
+    icon: mdi:arrow-left-top
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x40}
+
+  - platform: template
+    id: p510_home
+    name: "Home"
+    icon: mdi:home
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x2F}
+
+  - platform: template
+    id: p510_profile
+    name: "Profil"
+    icon: mdi:account
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x0F}
+
+  - platform: template
+    id: p510_power_tv
+    name: "TV ein oder aus"
+    icon: mdi:power
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x0C}
+
+  # Fernsehen und Suche
+  - platform: template
+    id: p510_tv
+    name: "TV"
+    icon: mdi:television
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x71}
+
+  - platform: template
+    id: p510_info
+    name: "Info"
+    icon: mdi:information-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x41}
+
+  - platform: template
+    id: p510_text
+    name: "Teletext"
+    icon: mdi:text-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x2E}
+
+  - platform: template
+    id: p510_search
+    name: "Suche"
+    icon: mdi:magnify
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x2B}
+
+  - platform: template
+    id: p510_search_back
+    name: "Zurück in der Suche"
+    icon: mdi:backspace-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x26}
+
+  - platform: template
+    id: p510_page_prev
+    name: "Seite zurück"
+    icon: mdi:book-open-page-variant
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x49}
+
+  - platform: template
+    id: p510_page_next
+    name: "Seite vor"
+    icon: mdi:book-open-page-variant
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x4A}
+
+  - platform: template
+    id: p510_channel_up
+    name: "Kanal hoch"
+    icon: mdi:chevron-up
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x20}
+
+  - platform: template
+    id: p510_channel_down
+    name: "Kanal runter"
+    icon: mdi:chevron-down
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x21}
+
+  - platform: template
+    id: p510_volume_up
+    name: "Lauter"
+    icon: mdi:volume-plus
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x10}
+
+  - platform: template
+    id: p510_volume_down
+    name: "Leiser"
+    icon: mdi:volume-minus
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x11}
+
+  - platform: template
+    id: p510_mute
+    name: "Stumm"
+    icon: mdi:volume-mute
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x0D}
+
+  # Ziffern
+  - platform: template
+    id: p510_digit_0
+    name: "Ziffer 0"
+    icon: mdi:numeric-0-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x00}
+
+  - platform: template
+    id: p510_digit_1
+    name: "Ziffer 1"
+    icon: mdi:numeric-1-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x01}
+
+  - platform: template
+    id: p510_digit_2
+    name: "Ziffer 2"
+    icon: mdi:numeric-2-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x02}
+
+  - platform: template
+    id: p510_digit_3
+    name: "Ziffer 3"
+    icon: mdi:numeric-3-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x03}
+
+  - platform: template
+    id: p510_digit_4
+    name: "Ziffer 4"
+    icon: mdi:numeric-4-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x04}
+
+  - platform: template
+    id: p510_digit_5
+    name: "Ziffer 5"
+    icon: mdi:numeric-5-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x05}
+
+  - platform: template
+    id: p510_digit_6
+    name: "Ziffer 6"
+    icon: mdi:numeric-6-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x06}
+
+  - platform: template
+    id: p510_digit_7
+    name: "Ziffer 7"
+    icon: mdi:numeric-7-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x07}
+
+  - platform: template
+    id: p510_digit_8
+    name: "Ziffer 8"
+    icon: mdi:numeric-8-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x08}
+
+  - platform: template
+    id: p510_digit_9
+    name: "Ziffer 9"
+    icon: mdi:numeric-9-box-outline
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x09}
+
+  # Wiedergabe
+  - platform: template
+    id: p510_play_pause
+    name: "Wiedergabe oder Pause"
+    icon: mdi:play-pause
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x35}
+
+  - platform: template
+    id: p510_stop
+    name: "Stopp"
+    icon: mdi:stop
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x36}
+
+  - platform: template
+    id: p510_rewind
+    name: "Zurückspulen"
+    icon: mdi:rewind
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x32}
+
+  - platform: template
+    id: p510_fast_forward
+    name: "Vorspulen"
+    icon: mdi:fast-forward
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x34}
+
+  - platform: template
+    id: p510_previous
+    name: "Vorheriger Titel"
+    icon: mdi:skip-previous
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x39}
+
+  - platform: template
+    id: p510_next
+    name: "Nächster Titel"
+    icon: mdi:skip-next
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x37}
+
+  # Farbtasten
+  - platform: template
+    id: p510_red
+    name: "Rot"
+    icon: mdi:circle
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x6B}
+
+  - platform: template
+    id: p510_green
+    name: "Grün"
+    icon: mdi:circle
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x6C}
+
+  - platform: template
+    id: p510_yellow
+    name: "Gelb"
+    icon: mdi:circle
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x6D}
+
+  - platform: template
+    id: p510_blue
+    name: "Blau"
+    icon: mdi:circle
+    on_press:
+      - remote_transmitter.transmit_rc5: {transmitter_id: p510_tx, address: 0x0A, command: 0x6E}

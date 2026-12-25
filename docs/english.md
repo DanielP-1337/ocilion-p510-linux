@@ -18,6 +18,10 @@ The board reads `DIN4805vOCL` and `20210709`. [Ocilion](https://ocilion.com/asse
 
 The [Ocilion source downloads](https://ocilion.com/compliance) include a Linux 4.4.35 archive matching kernel.org and a partial U-Boot v2015.04 tree. The latter includes a Samsung SMDK2410 configuration and build changes pointing to `mkimage`. Neither archive supplies the P510 boot order. The [offline checker](../tools/check_sources.py) reproduces the [inventory](source-inventory.json) from the three archives linked in the [analysis](Ocilion_P510_Quellenanalyse.md).
 
+## Infrared remote for Home Assistant
+
+The [41 RC-5 commands](ir-codes.md) include **OK** (address `0x0A`, command `0x57`, 36 kHz) for the initial remote control prompt. The [wiring and installation guide](../esphome/README.md) describes the IR LED driver. Both the [classic ESP32](../esphome/p510-esp32.yaml) and [ESP8266 D1 mini](../esphome/p510-esp8266.yaml) configurations need the same [button package](../esphome/packages/p510-ir.yaml) under `packages/`. Both builds passed with ESPHome 2026.12.2. The physical receiver and the salvaged Tesvor X500 LED still need testing.
+
 ## First multimeter readings
 
 [![Board underside with TP24, TP23, TP22 and contacts D1 to D4](../images/uart-back.png)](../measurements/P510_UART_Rueckseite.pdf)

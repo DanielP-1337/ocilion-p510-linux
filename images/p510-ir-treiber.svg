@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="595" viewBox="0 0 1040 595" role="img" aria-labelledby="title description">
+  <title id="title">Infrarotsender für die P510 mit einem BC337</title>
+  <desc id="description">3,3 Volt über 220 Ohm zur Anode der IR-LED. Kathode an den Kollektor. Emitter an Masse. GPIO23 am ESP32 oder GPIO4 am D1 mini über 2,2 Kiloohm an die Basis. 10 Kiloohm zwischen Basis und Masse.</desc>
+  <style>
+    text { font-family: "DejaVu Sans", sans-serif; font-size: 19px; fill: #112e40 }
+    .big { font-size: 27px; font-weight: bold }
+    .label { font-size: 20px; font-weight: bold }
+    .note { font-size: 16px; fill: #415f70 }
+    .wire { fill: none; stroke: #17364b; stroke-width: 3.2; stroke-linejoin: round; stroke-linecap: round }
+    .pin { fill: white; stroke: #17364b; stroke-width: 3.2 }
+    .supply { stroke: #ad4318 }
+    .signal { stroke: #00756c }
+  </style>
+  <rect x="1" y="1" width="1038" height="593" rx="14" fill="#ffffff" stroke="#bfd0d8" stroke-width="2"/>
+  <text class="big" x="42" y="50">P510 · IR-Sender mit 3,3 V</text>
+  <text class="label" x="995" y="49" text-anchor="end" style="fill:#00756c">RC-5 · 36 kHz</text>
+  <path stroke="#dbe5e9" stroke-width="2" d="M42 75H998"/>
+  <rect x="42" y="99" width="272" height="436" rx="12" fill="#eef5f7" stroke="#aec4ce" stroke-width="2"/>
+  <g text-anchor="end">
+    <text class="label" x="284" y="138" style="fill:#ad4318">3V3</text>
+    <text class="label" x="284" y="290">ESP32 · GPIO23</text>
+    <text class="note" x="284" y="317">oder</text>
+    <text class="label" x="284" y="345">D1 mini · GPIO4 (D2)</text>
+    <text class="note" x="284" y="385" style="fill:#00756c">IR-Ausgang</text>
+    <text class="label" x="284" y="511">GND</text>
+  </g>
+  <g class="wire">
+    <path class="supply" d="M314 131H746V158 M746 212V244"/>
+    <path class="signal" d="M314 360H388 M490 360H678 M551 360V398"/>
+    <path d="M314 504H746V421 M551 464V504"/>
+    <rect class="pin" x="388" y="347" width="102" height="26"/>
+    <rect class="pin" x="538" y="398" width="26" height="66"/>
+    <rect class="pin" x="733" y="158" width="26" height="54"/>
+    <!-- LED, plus the two arrows pointing away from it. -->
+    <path d="M725 244H767L746 278Z M724 278H768 M746 278V300L678 346"/>
+    <g class="signal">
+      <path d="M777 246L812 218 M799 218H812L809 231 M790 261L825 233 M812 233H825L822 246"/>
+    </g>
+    <!-- NPN base, emitter and outward-pointing emitter arrow. -->
+    <path d="M678 324V396" stroke-width="6"/>
+    <path d="M678 375L746 421"/>
+    <path fill="#17364b" d="M735 414L713 408L722 394Z"/>
+    <path d="M746 504V521 M725 521H767 M733 530H759 M741 539H751"/>
+  </g>
+  <circle class="pin supply" cx="314" cy="131" r="6"/>
+  <circle class="pin signal" cx="314" cy="360" r="6"/>
+  <circle class="pin" cx="314" cy="504" r="6"/>
+  <circle cx="551" cy="360" r="5.6" fill="#00756c"/>
+  <circle cx="551" cy="504" r="5.6" fill="#17364b"/>
+  <text class="label" text-anchor="middle" x="439" y="324">R1 · 2,2 kΩ</text>
+  <text class="label" text-anchor="end" x="510" y="438">R2 · 10 kΩ</text>
+  <text class="label" x="789" y="192">R3 · 220 Ω</text>
+  <text class="label" x="841" y="266">IR-LED</text>
+  <text text-anchor="end" class="note" x="704" y="245">Anode (+)</text>
+  <text text-anchor="end" class="note" x="704" y="282">Kathode (−)</text>
+  <text class="label" x="790" y="359">Q1 · BC337</text>
+  <text class="note" x="790" y="386">NPN</text>
+  <text class="note" x="645" y="349">B</text>
+  <text class="note" x="761" y="317">C</text>
+  <text class="note" x="761" y="423">E</text>
+  <text x="42" y="572" class="note">Vor dem Verdrahten die Pinfolge des Transistors prüfen. Die P510 empfängt das Signal optisch.</text>
+</svg>
