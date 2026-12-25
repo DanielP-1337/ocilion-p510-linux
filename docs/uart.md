@@ -6,7 +6,7 @@
 
 Die [EKT-Anschlusszeichnung](https://developers.ekt-digital.com/assets/images/serial_cable.jpg) zeigt bei einer **DSD9615i** ein dreiadriges Kabel an einer vierpoligen Buchse auf der Unterseite. Die P510 hat eine ähnlich platzierte Buchse. Links daneben liegen drei gut zugängliche Testpunkte. Deshalb hat die Buchse Vorrang vor J15. Die Zeichnung gibt weder die Kontaktfolge noch die Logikspannung der P510 vor.
 
-**Es liegt noch keine Messung vor.** Keiner der vier Kontakte ist bisher als Masse, TX, RX oder Versorgung identifiziert. Die Aufdrucke `CN1` und `CN12` neben dem Feld erlauben auf dem Foto keine sichere Zuordnung.
+Bei der [ersten Multimetermessung](../measurements/01-multimeter.md) hatten D1 und D4 Durchgang zu Masse (TP24). An D2 (TP23) und D3 (TP22) zeigte das Multimeter jeweils konstant 3,29 V an. Ob die beiden mittleren Kontakte als TX, RX oder Versorgung dienen, ist offen. Die Aufdrucke `CN1` und `CN12` neben dem Feld erlauben auf dem Foto keine sichere Zuordnung.
 
 [![Rückseite mit TP24, TP23 und TP22 sowie den vier Kontakten der Buchse D](../images/uart-back.png)](../measurements/P510_UART_Rueckseite.pdf)
 

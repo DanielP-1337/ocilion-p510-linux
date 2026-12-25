@@ -13,7 +13,7 @@ Die Aufnahmen zeigen dasselbe Gerät von beiden Seiten. Die Seite mit HDMI und N
 | Speicher | Zwei Nanya-Bausteine rechts neben dem Kühlkörper | Kapazität und Flash-Typ des konkreten Geräts sind noch nicht ausgelesen. |
 | Funk | Aufdruck `AP6275SR3`, Koaxialkabel und Antennenanschlüsse | Treiber und nutzbare Funkmodi unter einem eigenen Linux sind offen. |
 | Anschlüsse | Seitlicher microSD-Slot, USB-A, RJ45, HDMI, Netzteilanschluss, Taster | Die Bootfunktion von Taster und Steckplatz ist unbekannt. |
-| Mögliche Diagnoseanschlüsse | J15, CN2, vier offene Kontakte am Rand und eine vierpolige Buchse auf der Rückseite | Belegung und Signalpegel müssen gemessen werden. |
+| Mögliche Diagnoseanschlüsse | J15, CN2, vier offene Kontakte am Rand und eine vierpolige Buchse auf der Rückseite | Die Funktion der mittleren Kontakte von C und D sowie die Belegung von J15 und CN2 sind offen. |
 
 [![Detail mit Platinenaufdruck und Bauteilen](../images/p510-detail.webp)](../images/p510-detail.webp)
 
@@ -28,7 +28,7 @@ Das [M-net-Handbuch, S. 26](https://www.m-net.de/fileadmin/Service/Downloads/Kon
 
 Die unterschiedlichen Flash-Angaben sind für jeden Bootversuch wichtig. Die Ähnlichkeit der Modellnamen reicht nicht aus, um Speicherlayout, Bootreihenfolge oder Pinbelegung der EKT-Grundvariante auf die Ocilion-Platine zu übertragen. Die Suche umfasst auch die Schreibweisen `MT5251` und `MTK 5251`.
 
-Ocilion nennt für die P510 außerdem 100-Mbit/s-Ethernet, USB 3.0, HDMI und 12 V Versorgung. Die 12 V beziehen sich auf die Netzteilbuchse. Für die Signale an den Testpunkten gibt es noch keinen Messwert.
+Ocilion nennt für die P510 außerdem 100-Mbit/s-Ethernet, USB 3.0, HDMI und 12 V Versorgung. Die 12 V beziehen sich auf die Netzteilbuchse. Bei der [ersten Messung an dieser Platine](../measurements/01-multimeter.md) wurde TP24 als Masse identifiziert. An TP23 und TP22 zeigte das Multimeter jeweils 3,29 V an.
 
 ## Fotos in Originalauflösung
 

@@ -18,11 +18,13 @@ The board reads `DIN4805vOCL` and `20210709`. [Ocilion](https://ocilion.com/asse
 
 The [Ocilion source downloads](https://ocilion.com/compliance) include a Linux 4.4.35 archive matching kernel.org and a partial U-Boot v2015.04 tree. The latter includes a Samsung SMDK2410 configuration and build changes pointing to `mkimage`. Neither archive supplies the P510 boot order. The [offline checker](../tools/check_sources.py) reproduces the [inventory](source-inventory.json) from the three archives linked in the [analysis](Ocilion_P510_Quellenanalyse.md).
 
-## First measurement
+## First multimeter readings
 
 [![Board underside with TP24, TP23, TP22 and contacts D1 to D4](../images/uart-back.png)](../measurements/P510_UART_Rueckseite.pdf)
 
 Keep the HDMI connector at the top. On the underside, D1 through D4 identify the four square openings in the black socket, top to bottom. Row C is the separate, offset row of empty plated holes. TP24, TP23 and TP22 are immediately to the left of D. The [rear worksheet](../measurements/P510_UART_Rueckseite.pdf) and [front worksheet](../measurements/P510_UART_Messblatt.pdf) show the exact positions.
+
+The [first measurements on this board](../measurements/01-multimeter.md) place TP24, D1, D4, C1 and C4 on ground. The meter showed continuity within each of two further groups, TP23/D2/C2 and TP22/D3/C3. Both groups read a steady **3.29 V** relative to ground. Identical DC readings alone cannot establish continuity between the groups or identify UART TX and RX.
 
 Disconnect all cables and verify that the board is unpowered before checking resistance. Confirm ground and determine the signal voltage with a scope before attaching any receiver. Connect only ground and a compatible receiver input to the suspected board TX with the box turned off. Leave adapter TX and VCC disconnected. [EKT's example](https://developers.ekt-digital.com/development/connection/) uses 115200 baud, 8N1, no flow control on a different box. Treat that as a starting hypothesis.
 
@@ -31,7 +33,7 @@ Disconnect all cables and verify that the board is unpowered before checking res
 The [measurement guide](uart.md), [PulseView walkthrough](pulseview.md) and [printable worksheet](../measurements/P510_PulseView.pdf) cover the eight-channel, 24 MHz USB logic analyzer. The following settings are starting points for a passive capture.
 
 1. With the P510 unplugged, map D1–D4 to verified ground and TP24, TP23 and TP22. Switch the meter to DC volts before applying power. Measure each contact against confirmed ground. Verify signal extremes with a scope. Check the actual analyzer input ratings and thresholds. The [MCU123 FX2 example](https://sigrok.org/wiki/MCU123_Saleae_Logic_clone) specifies a minimum high of 2.0 V, so a 1.8 V signal may need level translation.
-2. With the board powered down, connect common ground and up to three verified signal candidates to CH0–CH2. Record the mapping. PulseView channel D1 and board contact D1 are independent labels. Leave power pins disconnected.
+2. After checking the levels, disconnect power and connect analyzer GND to TP24, CH0 to TP23 (socket D2) and CH1 to TP22 (socket D3). Leave CH2–CH7 and all power pins disconnected. PulseView channel D1 and socket contact D1 are independent labels.
 3. In a fresh session select the USB device (`fx2lafw` if compatible). With channels named D0–D7, use the arrow next to **Open** → **Restore Session Setup…** to load [P510_UART.pvs](../pulseview/P510_UART.pvs) once. Each of D0, D1 and D2 has its own UART decoder with TX assigned and RX unset. D3–D7 are disabled. Remove any unused decoders and disable the corresponding inputs.
 4. Set **2 MHz, 20 million samples, no trigger** on the device. PulseView 0.4.2 does not load these settings from a `.pvs` file. Click **Run**, then power up the P510 without a microSD card. The 10-second window starts when capture begins.
 5. The decoders start at **115200 baud, 8N1, LSB first, no inversion, ASCII**. One bit lasts approximately 8.68 µs. The template was tested with synthetic data. Confirm readable output on a second cold boot.

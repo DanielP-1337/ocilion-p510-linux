@@ -2,7 +2,7 @@
 
 [Übersicht](../README.md) · [Multimeter und Oszilloskop](uart.md) · [P510_UART.pvs](../pulseview/P510_UART.pvs) · [Kurzblatt für die Werkbank](../measurements/P510_PulseView.pdf) · [Messprotokoll](../measurements/Protokoll.md)
 
-**Ziel** ist eine lesbare, wiederholbare Startausgabe der P510 über die Buchse D. Der USB-Logic-Analyzer hat acht Kanäle und unterstützt bis zu 24 MHz. Für den ersten Versuch reichen **2 MHz, 20 Millionen Samples, kein Trigger**. Die Pinbelegung, der Logikpegel und die Baudrate der P510 sind noch offen.
+**Ziel** ist eine lesbare, wiederholbare Startausgabe der P510 über die Buchse D. Der USB-Logic-Analyzer hat acht Kanäle und unterstützt bis zu 24 MHz. Für den ersten Versuch reichen **2 MHz, 20 Millionen Samples, kein Trigger**. Die [erste Messung](../measurements/01-multimeter.md) ergab Masse an TP24 und jeweils konstant 3,29 V am Multimeter für TP23 und TP22. Der tatsächliche Signalverlauf, das Protokoll und die Baudrate sind noch offen.
 
 ## 1. Vor dem Anschließen
 
@@ -23,13 +23,16 @@ Beim [MCU123 mit FX2 und 74HC245](https://sigrok.org/wiki/MCU123_Saleae_Logic_cl
 
 **D1 bis D4 im Foto** bezeichnen die vier eckigen Öffnungen der schwarzen Buchse von oben nach unten. **D0 bis D7 in PulseView** sind bei `fx2lafw` die Namen der Messkanäle. Die Nummern sind unabhängig voneinander. Die Zuordnung vor dem Start im [Messprotokoll](../measurements/Protokoll.md) eintragen und für die Vorlage die ursprünglichen Kanalnamen beibehalten.
 
-| Analyzer | Verbindung zur ausgeschalteten, vom Netzteil getrennten P510 |
-|---|---|
-| GND | Kurze Masseleitung an bestätigte Platinenmasse |
-| CH0 / D0 | Erster geprüfter Signalkandidat |
-| CH1 / D1 | Zweiter geprüfter Signalkandidat, falls vorhanden |
-| CH2 / D2 | Dritter geprüfter Signalkandidat, falls vorhanden |
-| Übrige Eingänge | Frei lassen und in PulseView ausblenden |
+Für die untersuchte P510 ist nach der Pegelprüfung folgende Zuordnung vorgesehen. Die Box zum Anschließen vom Netzteil trennen.
+
+| Analyzer | Testpunkt | Entsprechende Kontakte auf der Platine |
+|---|---|---|
+| GND | TP24 | D1, D4, C1 und C4 (Masse) |
+| CH0 / D0 | TP23 | D2 und C2 |
+| CH1 / D1 | TP22 | D3 und C3 |
+| CH2 bis CH7 | Frei lassen | — |
+
+Nach dem Laden der Vorlage den Decoder `UART D2` entfernen und den Analyzer-Kanal D2 deaktivieren. Der Buchsenkontakt D2 wird weiterhin über CH0 erfasst.
 
 1. HDMI, LAN und weitere USB-Verbindungen an der Box trennen. Den ersten Vergleich ohne microSD durchführen. Der Analyzer erhält seine Versorgung über USB vom Rechner.
 2. Gemeinsamen Massebezug vorab prüfen. Ein Notebook im Akkubetrieb ohne Dock oder externen Monitor kann zusätzliche [Massepfade](https://www.saleae.com/support/specifications-hardware/product-comparison-and-selection/safety-and-warranty) vermeiden. Bei unklarer Potentialdifferenz nicht verbinden.
@@ -102,7 +105,7 @@ Die Rohdaten und persönliche Sitzungseinstellungen unter `private/` speichern. 
 
 ## Optional unter Windows mit festen Aufnahmeparametern starten
 
-Für drei geprüfte Signale an D0 bis D2 kann [sigrok-cli](https://sigrok.org/wiki/Sigrok-cli) die Aufnahme mit den obigen Werten starten. Voraussetzung sind ein kompatibles `fx2lafw`-Gerät, `sigrok-cli.exe` und `pulseview.exe` im Suchpfad. PulseView vorher schließen, damit der USB-Analyzer frei ist. Die Box bleibt zunächst aus.
+Das Beispiel mit [sigrok-cli](https://sigrok.org/wiki/Sigrok-cli) erfasst TP23 über D0 und TP22 über D1 nach der Pegelprüfung. Voraussetzung sind ein kompatibles `fx2lafw`-Gerät, `sigrok-cli.exe` und `pulseview.exe` im Suchpfad. PulseView vorher schließen, damit der USB-Analyzer frei ist. Die Box bleibt zunächst aus.
 
 Im Stammordner des geklonten Repos mit Windows PowerShell 5.1 ausführen. Die Box einschalten, sobald die Aufnahme läuft. Nach der Aufnahme öffnet PulseView den Mitschnitt mit einer lokalen Kopie der Vorlage.
 
@@ -112,7 +115,7 @@ Im Stammordner des geklonten Repos mit Windows PowerShell 5.1 ausführen. Die Bo
     $setup = (Resolve-Path -LiteralPath '.\pulseview\P510_UART.pvs').Path
     $dir = New-Item -ItemType Directory -Force -Path '.\private'
     $base = Join-Path $dir.FullName ('p510-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
-    & sigrok-cli.exe -d fx2lafw -c samplerate=2000000 -C 'D0,D1,D2' --samples 20000000 -o "$base.sr"
+    & sigrok-cli.exe -d fx2lafw -c samplerate=2000000 -C 'D0,D1' --samples 20000000 -o "$base.sr"
     if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath "$base.sr")) {
         throw 'Aufnahme fehlgeschlagen. USB-Gerät und Treiber prüfen.'
     }
@@ -120,3 +123,5 @@ Im Stammordner des geklonten Repos mit Windows PowerShell 5.1 ausführen. Die Bo
     & pulseview.exe -i "$base.sr"
 }
 ```
+
+Die Aufnahme enthält nur D0 und D1. Falls PulseView für `UART D2` eine fehlende Kanalzuordnung meldet, den ungenutzten dritten Decoder entfernen. Für eine spätere Messung mit drei geprüften Signalen lässt sich die Kanalliste wieder auf `-C 'D0,D1,D2'` erweitern.

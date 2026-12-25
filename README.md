@@ -18,14 +18,14 @@ Lässt sich die **M-net TVplus P510** mit der Platinenkennung **DIN4805vOCL** vo
 | Welcher SoC ist zu erwarten? | Ocilion nennt den MT5251A mit vier Cortex-A55-Kernen. Der Kühlkörper verdeckt die Chipbeschriftung dieses Geräts. | [P510-Datenblatt](https://ocilion.com/assets/files/ocilion-P510_EN.pdf) |
 | Was kann der Kartenschacht? | M-net nennt Servicezwecke. Ob die frühe Firmware einen eigenen Kernel von der Karte lädt, ist offen. | [M-net-Handbuch, S. 6](https://www.m-net.de/fileadmin/Service/Downloads/Konfigurationsanleitungen___Handbuecher/Handbuch_M-net_TVplus-Box_Modell_P510.pdf#page=6) |
 | Was liefern die veröffentlichten Quellen? | Das Linux-Archiv stimmt mit 4.4.35 von kernel.org überein. Das Fastboot-Archiv enthält einen U-Boot-Auszug mit Hinweisen auf das Werkzeug `mkimage`. Eine passende Boardkonfiguration fehlt. | [Vergleich und Prüfsummen](docs/Ocilion_P510_Quellenanalyse.md) |
-| Wo zuerst messen? | Die vierpolige schwarze Buchse **D** unten rechts auf der Rückseite ist der erste Kandidat. Lage und Form ähneln dem Anschluss an einem anderen EKT-Modell. | [Kontaktplan und Messfolge](docs/uart.md) |
+| Was wurde an Buchse D gemessen? | **D1 und D4** liegen auf Masse (TP24). An **D2 (TP23)** und **D3 (TP22)** zeigte das Multimeter jeweils konstant **3,29 V** an. Die Signalfunktionen sind offen. | [Messung 01 mit Zuordnung zu C1–C4](measurements/01-multimeter.md) |
 
 ## Nächster Versuch
 
 [![Unterseite der P510 mit den drei Testpunkten und den Kontakten D1 bis D4](images/uart-back.png)](measurements/P510_UART_Rueckseite.pdf)
 
-1. **Buchse zuordnen.** Der [Messplan für Multimeter und Oszilloskop](docs/uart.md) führt von der spannungsfreien Widerstandsmessung über die Gleichspannungen bis zur Prüfung der Signalpegel. Die Werte gehören ins [Messblatt zur Rückseite](measurements/P510_UART_Rueckseite.pdf).
-2. **Kaltstart aufnehmen.** Die [PulseView-Anleitung für 8 Kanäle und 24 MHz](docs/pulseview.md) zeigt die Verkabelung und das Laden von [P510_UART.pvs](pulseview/P510_UART.pvs). Die Vorlage dekodiert D0, D1 und D2 parallel mit 115200 Baud und 8N1 als ersten Testwerten. Nach der Pegelprüfung am Gerät **2 MHz, 20 Millionen Samples und keinen Trigger** einstellen.
+1. **Spannungsverlauf prüfen.** Beim Kaltstart nach dem [Messplan](docs/uart.md) TP23 und TP22 mit dem Oszilloskop auf kurze Impulse prüfen. Die Werte gehören ins [Messblatt zur Rückseite](measurements/P510_UART_Rueckseite.pdf).
+2. **Kaltstart aufnehmen.** Wenn die Pegel zum Analyzer passen, die [PulseView-Anleitung für 8 Kanäle und 24 MHz](docs/pulseview.md) und [P510_UART.pvs](pulseview/P510_UART.pvs) verwenden. Für die beiden Messpunkte genügen zwei der drei vorbereiteten Decoder. Erste Testwerte sind 115200 Baud und 8N1 bei **2 MHz, 20 Millionen Samples und ausgeschaltetem Trigger**.
 3. **Ausgabe prüfen.** Eine lesbare Startausgabe anhand der [Kriterien für einen microSD-Start](docs/boot.md) bewerten. Eine Meldung über einen Kartenleser allein lässt die Herkunft des Kernels offen.
 
 Für die Werkbank gibt es ein [ausfüllbares PulseView-Kurzblatt](measurements/P510_PulseView.pdf). Das [Messblatt zur Oberseite](measurements/P510_UART_Messblatt.pdf) zeigt die weiteren Kandidaten A bis C. Alle drei PDF-Formulare lassen sich nach dem Herunterladen in einem PDF-Reader ausfüllen.
