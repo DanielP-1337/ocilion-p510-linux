@@ -6,6 +6,7 @@
 *.sal
 *.vcd
 *.sr
+*.pvs
 *.pcap*
 *.bin
 *.img

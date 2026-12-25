@@ -1,6 +1,6 @@
 # Die mögliche serielle Schnittstelle
 
-[Zur Übersicht](../README.md) · [Messblatt Rückseite](../measurements/P510_UART_Rueckseite.pdf) · [Messblatt Oberseite](../measurements/P510_UART_Messblatt.pdf) · [Protokollvorlage](../measurements/Protokoll.md)
+[Zur Übersicht](../README.md) · [Messblatt Rückseite](../measurements/P510_UART_Rueckseite.pdf) · [Messblatt Oberseite](../measurements/P510_UART_Messblatt.pdf) · [PulseView](pulseview.md) · [Protokollvorlage](../measurements/Protokoll.md)
 
 ## Warum zuerst die Buchse D?
 
@@ -26,13 +26,45 @@ Die Nähe zweier Kontakte beweist keine elektrische Verbindung. Das [Messblatt z
 
 [![Oberseite mit A an J15, B an CN2 und C am Platinenrand](../images/uart-front.png)](../measurements/P510_UART_Messblatt.pdf)
 
-## Messfolge
+## A · Masse suchen
 
-1. **Spannungsfrei messen.** Alle Kabel einschließlich HDMI, USB, Ethernet und Netzteil abziehen. Spannungsfreiheit prüfen. Den Widerstand der zusammengehaltenen Messspitzen als Referenz notieren.
-2. **Verbindungen prüfen.** Jeden Kontakt D1 bis D4 gegen den eindeutig identifizierten Minuspol der DC-Buchse sowie gegen TP24, TP23 und TP22 messen. Werte nahe dem Leitungswiderstand sprechen für eine direkte Verbindung. Der Durchgangsprüfer allein kann auch niederohmige Bauteile erfassen.
-3. **Beim Kaltstart beobachten.** Eine Masseklemme nur mit bestätigter, zur Gerätemasse des Oszilloskops kompatibler Platinenmasse verbinden. Einen hochohmigen 10×-Tastkopf verwenden. Netzteil anschließen und Ruhepegel, Amplitude sowie Pulsdauer festhalten. Ein konstanter High-Pegel kann mehrere Ursachen haben. Wiederholte Datenblöcke sind ein besserer Hinweis auf TX.
-4. **Passiv mitlesen.** Erst nach der Pegelmessung einen geeigneten Logik-UART-Empfänger wählen. Zum Verkabeln die Box ausschalten. Adapter-GND an bestätigte Masse und Adapter-RX an den vermuteten Board-TX anschließen. **Adapter-TX und VCC bleiben frei.** Keine Pins brücken. Weder 1,8 V noch 3,3 V sind für dieses Board bestätigt.
-5. **Ausgabe prüfen.** Die [EKT-Anleitung](https://developers.ekt-digital.com/development/connection/) verwendet 115200 Baud, acht Datenbits, keine Parität, ein Stoppbit und keine Flusssteuerung. Das entspricht 8,68 µs pro Bit. Ein Puls kann mehrere Bits umfassen. Entscheidend sind wiederholt lesbare Startmeldungen. Ohne Daten bleibt die Funktion offen.
+1. Die Platine auf eine isolierende Unterlage legen. Netzteil, HDMI, USB, LAN und Messgeräte abziehen. Für den ersten Kaltstart den microSD-Slot leer lassen.
+2. Am Multimeter Schwarz in `COM` und Rot in `V/Ω` stecken. Zuerst in `V⎓` auf Restspannung prüfen. Erst bei spannungsfreier Platine auf Widerstand umschalten. **Niemals unter Spannung Widerstand oder Durchgang messen.**
+3. Messspitzen zusammenhalten. Leitungswiderstand notieren oder mit `REL` kompensieren. Den Minusanschluss der DC-Buchse anhand der bestätigten Netzteilpolarität und der Buchsenkontakte identifizieren. Die Lage eines Pads oder eine Metallabschirmung reicht als Nachweis nicht aus.
+4. Schwarz an diesen Minusanschluss legen und Rot nacheinander an D1 bis D4. Jeden Widerstand in Ω notieren. Ein stabiler Wert nahe dem Leitungswiderstand spricht für Masse. Den Befund an einem zweiten bekannten Massepunkt gegenprüfen. Bei unklarer Zuordnung die Masseklemme des Analyzers noch nicht anschließen.
+
+## B · Testpunkte zuordnen
+
+Die Platine bleibt spannungsfrei. Jeden Kontakt D1 bis D4 gegen **alle drei** Testpunkte messen. Die folgende Matrix entspricht dem [Messblatt zur Rückseite](../measurements/P510_UART_Rueckseite.pdf). Für einen Messwert oberhalb des Bereichs `OL` eintragen.
+
+| Widerstand in Ω | D1 | D2 | D3 | D4 |
+|---|---|---|---|---|
+| DC-Minus | | | | |
+| TP24 | | | | |
+| TP23 | | | | |
+| TP22 | | | | |
+
+Ein Durchgangsprüfer kann auch über einen Serienwiderstand piepen. Deshalb den Zahlenwert festhalten. Ein eindeutig zugeordneter Testpunkt kann später den Kontakt zur kleinen Buchse erleichtern. Die Zuordnung allein verrät noch keine Signalfunktion.
+
+## C · Spannung gegen bestätigte Masse messen
+
+1. Zurück auf **Gleichspannung** schalten, bei manueller Bereichswahl zunächst auf 20 V oder höher. Schwarz sicher an bestätigter Platinenmasse fixieren. Auf ausreichend Abstand zwischen den Prüfspitzen achten.
+2. Nur das passende Netzteil anschließen. Rot mit einer isolierten Feinmessspitze jeweils an einen Kontakt führen. Die Anzeige beim Start und nach dem Hochfahren getrennt in der [Protokollvorlage](../measurements/Protokoll.md) erfassen. Vor dem Umstecken von Klemmen die Versorgung wieder trennen.
+
+| Anzeige | Was sie bedeuten kann | Nächster Schritt |
+|---|---|---|
+| 0 V | Masse, inaktive Leitung oder Low-Pegel | Mit dem Widerstandsbefund aus A vergleichen. |
+| Konstant etwa 1,8 V oder 3,3 V | Versorgung oder ruhende Signalleitung | Auf kurze Impulse prüfen. RX und VCC bleiben offen. |
+| Beim Start wechselnder oder mittlerer Wert | Datenaktivität oder Spannungsänderung beim Hochlauf | Signalverlauf mit dem Oszilloskop prüfen. |
+| Ab 5 V, negative oder ungeklärte Spannung | Eingangskompatibilität ungeklärt | Den Kontakt für diesen Versuch vom Analyzer getrennt lassen. |
+
+## D · Signalpegel und Aktivität prüfen
+
+Das [Multimeter kann kurze Spitzen übersehen](https://www.fluke.com/en/learn/blog/predictive-maintenance/troubleshooting-dc-power-supply-with-digital-multimeter). Bei unbekannten Leitungen den tatsächlichen Spannungsbereich mit einem hochohmigen 10×-Tastkopf beim Kaltstart prüfen. Die Masseklemme eines geerdeten Oszilloskops darf nur an einen bestätigten, mit Schutzleiterpotential verträglichen Massepunkt. Bei ungeklärtem Massebezug die Messung unterbrechen.
+
+Minimum, Maximum, Ruhepegel und kürzeste wiederkehrende Pulsdauer notieren. **Erst wenn Masse, Eingangsspannungsbereich und Logikschwellen geklärt sind**, die [Aufnahme mit dem 8-Kanal-Analyzer](pulseview.md) vorbereiten. Für einen ersten Bootlog genügen Masse und die Sendeleitung der Box.
+
+Falls später ein separater USB-UART-Adapter zum Einsatz kommt, bei ausgeschalteter Box Adapter-GND an bestätigte Masse und den pegelkompatiblen Adapter-RX an Board-TX legen. Adapter-TX und VCC bleiben frei. Für die PulseView-Aufnahme genügt der Logic Analyzer allein.
 
 ## Einordnung der Beobachtung
 

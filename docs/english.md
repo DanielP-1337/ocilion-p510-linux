@@ -26,4 +26,13 @@ Keep the HDMI connector at the top. On the underside, D1 through D4 identify the
 
 Disconnect all cables and verify that the board is unpowered before checking resistance. Confirm ground and determine the signal voltage with a scope before attaching any receiver. Connect only ground and a compatible receiver input to the suspected board TX with the box turned off. Leave adapter TX and VCC disconnected. [EKT's example](https://developers.ekt-digital.com/development/connection/) uses 115200 baud, 8N1, no flow control on a different box. Treat that as a starting hypothesis.
 
-Please share only redacted observations. Remove serial numbers, barcodes, MAC addresses, credentials and subscriber information from photos and logs.
+## PulseView quick start
+
+The [measurement guide](uart.md), [PulseView walkthrough](pulseview.md) and [printable worksheet](../measurements/P510_PulseView.pdf) cover the eight-channel, 24 MHz USB logic analyzer. The following settings are starting points for a passive capture.
+
+1. With the P510 unplugged, map D1–D4 to verified ground and TP24, TP23 and TP22. Switch the meter to DC volts before applying power. Measure each contact against confirmed ground. Verify signal extremes with a scope. Check the actual analyzer input ratings and thresholds. The [MCU123 FX2 example](https://sigrok.org/wiki/MCU123_Saleae_Logic_clone) specifies a minimum high of 2.0 V, so a 1.8 V signal may need level translation.
+2. With the board powered down, connect common ground and up to three verified signal candidates to CH0–CH2. Record the mapping. PulseView channel D1 and board contact D1 are independent labels. Leave power pins disconnected.
+3. Select the USB device (`fx2lafw` if compatible), **2 MHz, 20 million samples, no trigger**. Click **Run**, then power up the P510 without a microSD card. The 10-second window starts when capture begins.
+4. Add a UART decoder. Assign the active signal to TX, leave RX unset and try **115200 baud, 8N1, LSB first, no inversion, ASCII**. One bit lasts approximately 8.68 µs. Confirm readable output on a second cold boot.
+
+Keep `.sr` captures and any `.pvs` setup files in `private/`. Please share only redacted observations. Remove serial numbers, barcodes, MAC addresses, credentials and subscriber information from photos and logs.

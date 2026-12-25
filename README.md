@@ -1,6 +1,6 @@
 # Ocilion P510 UHD · Linux von microSD?
 
-[English summary](docs/english.md) · [Hardware](docs/hardware.md) · [Quellenanalyse](docs/Ocilion_P510_Quellenanalyse.md) · [Messplan](docs/uart.md) · [MIT](LICENSE)
+[English summary](docs/english.md) · [Hardware](docs/hardware.md) · [Quellenanalyse](docs/Ocilion_P510_Quellenanalyse.md) · [Messplan](docs/uart.md) · [PulseView](docs/pulseview.md) · [MIT](LICENSE)
 
 Lässt sich die **M-net TVplus P510** mit der Platinenkennung **DIN4805vOCL** von einer microSD-Karte starten und für Home Assistant weiterverwenden? Ziel ist ein eigener Linux-Kernel, bei dem der interne Speicher unverändert bleibt.
 
@@ -24,11 +24,11 @@ Lässt sich die **M-net TVplus P510** mit der Platinenkennung **DIN4805vOCL** vo
 
 [![Unterseite der P510 mit den drei Testpunkten und den Kontakten D1 bis D4](images/uart-back.png)](measurements/P510_UART_Rueckseite.pdf)
 
-1. Im [Messblatt zur Rückseite](measurements/P510_UART_Rueckseite.pdf) die Widerstände von D1 bis D4 gegen den bestätigten DC-Minuspol und gegen TP24, TP23 und TP22 eintragen. Dazu alle Kabel abziehen und Spannungsfreiheit prüfen.
-2. Beim Kaltstart mit einem Oszilloskop nach seriellen Daten suchen. Den Logikpegel vor dem Anschluss eines Empfängers messen. Das [Messblatt zur Oberseite](measurements/P510_UART_Messblatt.pdf) zeigt die weiteren Kandidaten A bis C.
-3. Eine lesbare Startausgabe anhand der [Kriterien für einen microSD-Start](docs/boot.md) bewerten. Eine Meldung über einen Kartenleser allein lässt die Herkunft des Kernels offen.
+1. **Buchse zuordnen.** Der [Messplan für Multimeter und Oszilloskop](docs/uart.md) führt von der spannungsfreien Widerstandsmessung über die Gleichspannungen bis zur Prüfung der Signalpegel. Die Werte gehören ins [Messblatt zur Rückseite](measurements/P510_UART_Rueckseite.pdf).
+2. **Kaltstart aufnehmen.** Die [PulseView-Anleitung für 8 Kanäle und 24 MHz](docs/pulseview.md) zeigt die Verkabelung und die Decoder-Einstellungen. Erst nach der Pegelprüfung mit 2 MHz und 20 Millionen Samples ohne Trigger starten. 115200 Baud und 8N1 sind erste Testwerte.
+3. **Ausgabe prüfen.** Eine lesbare Startausgabe anhand der [Kriterien für einen microSD-Start](docs/boot.md) bewerten. Eine Meldung über einen Kartenleser allein lässt die Herkunft des Kernels offen.
 
-Die beiden PDF-Formulare lassen sich nach dem Herunterladen in einem PDF-Reader ausfüllen. Die Buchstaben A bis D und die Kontaktnummern beziehen sich ausschließlich auf die Fotos.
+Für die Werkbank gibt es ein [ausfüllbares PulseView-Kurzblatt](measurements/P510_PulseView.pdf). Das [Messblatt zur Oberseite](measurements/P510_UART_Messblatt.pdf) zeigt die weiteren Kandidaten A bis C. Alle drei PDF-Formulare lassen sich nach dem Herunterladen in einem PDF-Reader ausfüllen.
 
 ## Mitmachen
 
