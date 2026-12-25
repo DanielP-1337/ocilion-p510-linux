@@ -1,6 +1,6 @@
 # Kaltstart mit PulseView aufnehmen
 
-[Übersicht](../README.md) · [Multimeter und Oszilloskop](uart.md) · [Kurzblatt für die Werkbank](../measurements/P510_PulseView.pdf) · [Messprotokoll](../measurements/Protokoll.md)
+[Übersicht](../README.md) · [Multimeter und Oszilloskop](uart.md) · [P510_UART.pvs](../pulseview/P510_UART.pvs) · [Kurzblatt für die Werkbank](../measurements/P510_PulseView.pdf) · [Messprotokoll](../measurements/Protokoll.md)
 
 **Ziel** ist eine lesbare, wiederholbare Startausgabe der P510 über die Buchse D. Der USB-Logic-Analyzer hat acht Kanäle und unterstützt bis zu 24 MHz. Für den ersten Versuch reichen **2 MHz, 20 Millionen Samples, kein Trigger**. Die Pinbelegung, der Logikpegel und die Baudrate der P510 sind noch offen.
 
@@ -21,7 +21,7 @@ Beim [MCU123 mit FX2 und 74HC245](https://sigrok.org/wiki/MCU123_Saleae_Logic_cl
 
 [![Unterseite der P510 mit den vier Buchsenkontakten und den drei Testpunkten](../images/uart-back.png)](../measurements/P510_UART_Rueckseite.pdf)
 
-**D1 bis D4 im Foto** bezeichnen die vier eckigen Öffnungen der schwarzen Buchse von oben nach unten. **D0 bis D7 in PulseView** sind bei `fx2lafw` die Namen der Messkanäle. Die Nummern sind unabhängig voneinander. Die Zuordnung vor dem Start in der [Vorlage](../measurements/Protokoll.md) eintragen und die aktiven Spuren beispielsweise in `Buchse_D3` umbenennen, wenn dort tatsächlich D3 angeschlossen ist.
+**D1 bis D4 im Foto** bezeichnen die vier eckigen Öffnungen der schwarzen Buchse von oben nach unten. **D0 bis D7 in PulseView** sind bei `fx2lafw` die Namen der Messkanäle. Die Nummern sind unabhängig voneinander. Die Zuordnung vor dem Start im [Messprotokoll](../measurements/Protokoll.md) eintragen und für die Vorlage die ursprünglichen Kanalnamen beibehalten.
 
 | Analyzer | Verbindung zur ausgeschalteten, vom Netzteil getrennten P510 |
 |---|---|
@@ -35,9 +35,14 @@ Beim [MCU123 mit FX2 und 74HC245](https://sigrok.org/wiki/MCU123_Saleae_Logic_cl
 2. Gemeinsamen Massebezug vorab prüfen. Ein Notebook im Akkubetrieb ohne Dock oder externen Monitor kann zusätzliche [Massepfade](https://www.saleae.com/support/specifications-hardware/product-comparison-and-selection/safety-and-warranty) vermeiden. Bei unklarer Potentialdifferenz nicht verbinden.
 3. Zuerst GND, dann die geprüften Eingänge verbinden. Kurze isolierte Messleitungen verwenden. Ein bereits zugeordneter Testpunkt kann den zugehörigen Buchsenkontakt ersetzen. Keine Kontakte brücken. Vor dem Umstecken die Box wieder vom Netzteil trennen.
 
-## 3. Aufnahme einstellen und starten
+## 3. Vorlage laden und Aufnahme starten
 
-In der [Geräteauswahl von PulseView](https://sigrok.org/doc/pulseview/unstable/manual.html) den angeschlossenen Analyzer auswählen. Bei einem kompatiblen Cypress-FX2-Gerät gegebenenfalls den Treiber [fx2lafw](https://sigrok.org/wiki/Fx2lafw) und USB auswählen, nach Geräten suchen und den Treffer verbinden. Prüfen, dass das reale Gerät ausgewählt ist. Die Beschriftung der Bedienelemente kann je nach Version abweichen.
+1. [P510_UART.pvs herunterladen](https://raw.githubusercontent.com/DanielP-1337/ocilion-p510-linux/main/pulseview/P510_UART.pvs). Zeigt der Browser Text an, die Datei mit der Endung `.pvs` speichern. Im geklonten Repo liegt sie unter `pulseview/P510_UART.pvs`.
+2. In einer neuen [PulseView-Sitzung](https://sigrok.org/doc/pulseview/unstable/manual.html) den USB-Analyzer auswählen. Bei kompatiblen FX2-Geräten über [fx2lafw](https://sigrok.org/wiki/Fx2lafw) und USB suchen und verbinden. Prüfen, dass die Kanäle **D0 bis D7** heißen. Bei abweichenden Namen die Decoder nach Abschnitt 4 manuell einrichten.
+3. Am Pfeil neben **Öffnen** den Eintrag **Konfiguration der Analysesitzung laden…** (*Restore Session Setup…*) wählen und die Vorlage **einmal** laden. Wiederholtes Laden in derselben Sitzung kann weitere Decoder hinzufügen.
+4. Die drei Spuren **UART D0**, **UART D1** und **UART D2** prüfen. Jede wertet genau ihren eigenen Eingang als TX aus. RX bleibt jeweils frei. D3 bis D7 sind deaktiviert. Bei weniger als drei Signalen die ungenutzten Decoder entfernen und die zugehörigen Eingänge deaktivieren.
+
+**Am Gerät separat einstellen.** [PulseView 0.4.2](https://github.com/sigrokproject/pulseview/blob/pulseview-0.4.2/pv/session.cpp#L195-L272) übernimmt Abtastrate, Samplezahl und Trigger nicht aus der `.pvs`. Die Vorlage enthält auch keine Messdaten.
 
 | Einstellung | Erster Versuch |
 |---|---|
@@ -53,7 +58,7 @@ In der [Geräteauswahl von PulseView](https://sigrok.org/doc/pulseview/unstable/
 
 ## 4. UART dekodieren
 
-Über **Protokolldecoder hinzufügen** den Decoder [UART](https://sigrok.org/wiki/Protocol_decoder:Uart) wählen. Die automatische Kanalzuordnung prüfen. Auf den Namen des Decoders klicken, um die Optionen zu ändern.
+Mit der Vorlage genügt ein Klick auf den jeweiligen Decodernamen, um die Einstellungen zu prüfen. Für die manuelle Einrichtung pro aktiver Spur über **Protokolldecoder hinzufügen** einen [UART-Decoder](https://sigrok.org/wiki/Protocol_decoder:Uart) anlegen und die automatische Kanalzuordnung prüfen.
 
 | Option | Startwert |
 |---|---|
@@ -68,7 +73,9 @@ In der [Geräteauswahl von PulseView](https://sigrok.org/doc/pulseview/unstable/
 
 **TX bezeichnet hier nur die Zuordnung im Decoder.** Der Analyzer hört passiv mit. Die [EKT-Anleitung](https://developers.ekt-digital.com/development/connection/) nennt 115200 Baud, 8N1 und keine Flusssteuerung für ein anderes Gerät. In PulseView ist dafür keine Flusssteuerung einzurichten.
 
-Für jede weitere aktive Spur den TX-Kanal im Decoder wechseln oder einen weiteren UART-Decoder hinzufügen. Die Rohaufnahme lässt sich mit anderen Parametern erneut auswerten, ohne die Box neu zu starten.
+Die Rohaufnahme lässt sich mit anderen Parametern erneut auswerten, ohne die Box neu zu starten. Beim Öffnen einer `.sr` lädt PulseView die gleichnamige `.pvs` im selben Ordner automatisch, etwa `private/p510-kaltstart-01.sr` und `private/p510-kaltstart-01.pvs`.
+
+**Funktionstest der Vorlage.** PulseView 0.4.2 mit libsigrokdecode 0.5.3 hat drei unterschiedliche synthetische UART-Texte auf D0, D1 und D2 korrekt dekodiert. Getestet wurden das explizite Laden und die automatische Zuordnung über den Dateinamen. Auch bei 20 Millionen Samples mit 2 MHz waren die Testtexte am Anfang, in der Mitte und am Ende der zehn Sekunden lesbar. Die Belegung und die Baudrate der echten Box sind weiterhin offen.
 
 ## 5. Zeitabstände auswerten
 
@@ -89,4 +96,27 @@ Bei normaler UART liegt die Leitung in Ruhe auf High. Ein Startbit beginnt mit e
 | Pulse um 1 µs | Für einen Test mit 921600 Baud erneut mit z. B. 12 MHz aufnehmen. 20 Millionen Samples reichen dann nur für etwa 1,67 s. |
 | Wiederholt lesbarer Starttext | Kontakt, Pegel, Baudrate und Zeitpunkt dokumentieren. Mit einem zweiten Kaltstart bestätigen. RX und Versorgung bleiben ohne eigenen Nachweis offen. |
 
-Der erste Mitschnitt dient als Referenz für die [Frage nach dem microSD-Start](boot.md). Die Rohdaten `.sr` und eine eventuell erzeugte `.pvs`-Datei mit den PulseView-Einstellungen lokal aufbewahren. Bootmeldungen können Gerätekennungen und Zugangsdaten enthalten. Nur geprüfte, anonymisierte Auszüge veröffentlichen.
+Der erste Mitschnitt dient als Referenz für die [Frage nach dem microSD-Start](boot.md). Bei Meldungen zur Signaturprüfung festhalten, **welches Image** die Box prüft und **von welchem Medium** es stammt. Eine Prüfung des Bootloaders allein lässt offen, ob die Box auch eine Signatur für den Kernel verlangt. Fehlende UART-Ausgabe erlaubt keine Aussage über Secure Boot.
+
+Die Rohdaten und persönliche Sitzungseinstellungen unter `private/` speichern. Bootmeldungen können Gerätekennungen und Zugangsdaten enthalten. Nur geprüfte, anonymisierte Auszüge veröffentlichen.
+
+## Optional unter Windows mit festen Aufnahmeparametern starten
+
+Für drei geprüfte Signale an D0 bis D2 kann [sigrok-cli](https://sigrok.org/wiki/Sigrok-cli) die Aufnahme mit den obigen Werten starten. Voraussetzung sind ein kompatibles `fx2lafw`-Gerät, `sigrok-cli.exe` und `pulseview.exe` im Suchpfad. PulseView vorher schließen, damit der USB-Analyzer frei ist. Die Box bleibt zunächst aus.
+
+Im Stammordner des geklonten Repos mit Windows PowerShell 5.1 ausführen. Die Box einschalten, sobald die Aufnahme läuft. Nach der Aufnahme öffnet PulseView den Mitschnitt mit einer lokalen Kopie der Vorlage.
+
+```powershell
+& {
+    $ErrorActionPreference = 'Stop'
+    $setup = (Resolve-Path -LiteralPath '.\pulseview\P510_UART.pvs').Path
+    $dir = New-Item -ItemType Directory -Force -Path '.\private'
+    $base = Join-Path $dir.FullName ('p510-' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff'))
+    & sigrok-cli.exe -d fx2lafw -c samplerate=2000000 -C 'D0,D1,D2' --samples 20000000 -o "$base.sr"
+    if ($LASTEXITCODE -ne 0 -or !(Test-Path -LiteralPath "$base.sr")) {
+        throw 'Aufnahme fehlgeschlagen. USB-Gerät und Treiber prüfen.'
+    }
+    Copy-Item -LiteralPath $setup -Destination "$base.pvs"
+    & pulseview.exe -i "$base.sr"
+}
+```

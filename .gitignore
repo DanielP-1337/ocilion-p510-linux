@@ -7,6 +7,8 @@
 *.vcd
 *.sr
 *.pvs
+# Only the shared analyzer template belongs in Git.
+!/pulseview/P510_UART.pvs
 *.pcap*
 *.bin
 *.img
