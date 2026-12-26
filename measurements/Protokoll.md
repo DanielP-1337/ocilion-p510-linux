@@ -1,6 +1,6 @@
 # Messprotokoll für die P510
 
-[Anleitung](../docs/uart.md) · [Rückseite](P510_UART_Rueckseite.pdf) · [Oberseite](P510_UART_Messblatt.pdf) · [PulseView](../docs/pulseview.md) · [Auswertung des Bootlogs](../docs/boot.md)
+[microSD-Slot](../docs/microsd.md) · [UART](../docs/uart.md) · [Rückseite](P510_UART_Rueckseite.pdf) · [Oberseite](P510_UART_Messblatt.pdf) · [PulseView für UART](../docs/pulseview.md) · [Auswertung des Bootlogs](../docs/boot.md)
 
 Eine Kopie unter `private/` anlegen. Leere Felder bedeuten „noch nicht gemessen“. Vor dem Teilen alle personenbezogenen Angaben, Gerätekennungen, MAC-Adressen, Zugangsdaten und Barcodes entfernen.
 
@@ -17,7 +17,32 @@ Eine Kopie unter `private/` anlegen. Leere Felder bedeuten „noch nicht gemesse
 | microSD vorhanden, Typ und Kapazität | |
 | Kaltstart oder Neustart | |
 
-## Spannungsfreie Platine
+## microSD-Slot
+
+Die Buchstaben A bis I gelten nur für das [Slotfoto](../images/P510_microSD_Messhilfe.png). Alle Kabel abziehen und die Spannungsfreiheit prüfen. Die Widerstandswerte mit der [Messanleitung](../docs/microsd.md) vergleichen. Erst nach der Durchgangsprüfung auf Spannungsmessung umstellen und die Pegel prüfen.
+
+| Prüfung | Messwert bzw. bestätigter Punkt |
+|---|---|
+| TP24 gegen Metalllasche / gegen Lötstelle D (Ω) | |
+| TP24 gegen A ohne / mit Karte (Ω) | |
+| CLK am passiven Adapter (Pin 5) gegen Lötstelle … (Ω) | |
+| CMD am passiven Adapter (Pin 3) gegen Lötstelle … (Ω) | |
+| Spannungsverlauf CLK / CMD, jeweils Min. und Max. (V) | |
+| Massepunkt und Eingangsschwellen des Analyzers | |
+
+Für beide Versuche die Zeit ab Aufnahmestart notieren. Als Startwerte für den Decoder `SD card (SD mode)` sind D0 = CLK und D1 = CMD vorgesehen, am Gerät 12 MHz, 100 M Samples und kein Trigger.
+
+| Kaltstart | Ohne Karte | Mit Karte |
+|---|---|---|
+| Slot direkt oder über Zwischenadapter | | |
+| Abtastrate, Samplezahl und Trigger | | |
+| Einschalten nach Aufnahmestart (s) | | |
+| Erster Takt (s) und Frequenz (kHz) | | |
+| Erste Befehle und Antworten | | |
+| CMD17 oder CMD18, Zeitpunkt und Argument | | |
+| Lokale Datei unter `private/` | | |
+
+## UART an der spannungsfreien Platine
 
 Kabel abziehen und Spannungsfreiheit prüfen. D1 ist die oberste eckige Öffnung der schwarzen Buchse, wenn die Anschlussleiste oben liegt.
 
@@ -28,7 +53,7 @@ Kabel abziehen und Spannungsfreiheit prüfen. D1 ist die oberste eckige Öffnung
 | TP23 | | | | |
 | TP22 | | | | |
 
-## Gleichspannung und Signalverlauf
+## Gleichspannung und Signalverlauf an Buchse D
 
 Multimeter auf V⎓ umschalten. Gegen bestätigte Platinenmasse messen. Die ersten beiden Spannungsspalten enthalten Multimeteranzeigen. Minimum, Maximum und Pulsbreite am Oszilloskop ermitteln.
 
@@ -39,7 +64,7 @@ Multimeter auf V⎓ umschalten. Gegen bestätigte Platinenmasse messen. Die erst
 | D3 | | | | |
 | D4 | | | | |
 
-## PulseView und Logic Analyzer
+## UART mit PulseView und Logic Analyzer
 
 Die folgenden Bezeichnungen D0 bis D2 beziehen sich auf die Software. Die tatsächliche Verkabelung in Spalte 2 eintragen. Nur geprüfte Signale anschließen. Masse, Versorgung und offene Kontakte getrennt kennzeichnen.
 

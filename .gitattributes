@@ -6,3 +6,5 @@
 *.pdf binary
 *.png binary
 *.yaml text eol=lf
+*.pvs text eol=lf
+*.sr binary

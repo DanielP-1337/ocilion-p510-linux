@@ -7,8 +7,11 @@
 *.vcd
 *.sr
 *.pvs
-# Only the shared analyzer template belongs in Git.
+# Share only the named setups and the synthetic microSD example.
 !/pulseview/P510_UART.pvs
+!/pulseview/P510_microSD.pvs
+!/pulseview/examples/P510_microSD_Demo.pvs
+!/pulseview/examples/P510_microSD_Demo.sr
 *.pcap*
 *.bin
 *.img

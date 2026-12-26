@@ -1,6 +1,8 @@
-# Kaltstart mit PulseView aufnehmen
+# UART beim Kaltstart mit PulseView aufnehmen
 
 [Übersicht](../README.md) · [Multimeter und Oszilloskop](uart.md) · [P510_UART.pvs](../pulseview/P510_UART.pvs) · [Kurzblatt für die Werkbank](../measurements/P510_PulseView.pdf) · [Messprotokoll](../measurements/Protokoll.md)
+
+Für die [Messung am microSD-Slot](microsd.md) gibt es eine eigene Vorlage. Sie ordnet D0 und D1 den Signalen CLK und CMD zu. Hier geht es um TP23 und TP22.
 
 **Ziel** ist eine lesbare, wiederholbare Startausgabe der P510 über die Buchse D. Der USB-Logic-Analyzer hat acht Kanäle und unterstützt bis zu 24 MHz. Für den ersten Versuch reichen **2 MHz, 20 Millionen Samples, kein Trigger**. Die [erste Messung](../measurements/01-multimeter.md) ergab Masse an TP24 und jeweils konstant 3,29 V am Multimeter für TP23 und TP22. Der tatsächliche Signalverlauf, das Protokoll und die Baudrate sind noch offen.
 

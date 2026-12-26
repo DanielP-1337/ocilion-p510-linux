@@ -4,7 +4,7 @@
 
 Can an M-net TVplus P510 run a custom Linux kernel from microSD while leaving internal storage untouched? The eventual goal is to reuse the box with Home Assistant, for example as a local HDMI dashboard.
 
-**25 December 2026** · We have no verified custom microSD boot, working image, serial capture or confirmed UART pinout for this board. Reports that identify both the board revision and the source of the running kernel would be particularly useful.
+**26 December 2026** · We have no verified custom microSD boot, working image, serial capture or confirmed UART pinout for this board. Reports that identify both the board revision and the source of the running kernel would be particularly useful.
 
 | [Top](../images/p510-front.webp) | [Board ID](../images/p510-detail.webp) | [Bottom](../images/p510-back.webp) |
 |:---:|:---:|:---:|
@@ -34,7 +34,13 @@ The [first measurements on this board](../measurements/01-multimeter.md) place T
 
 Disconnect all cables and verify that the board is unpowered before checking resistance. Confirm ground and determine the signal voltage with a scope before attaching any receiver. Connect only ground and a compatible receiver input to the suspected board TX with the box turned off. Leave adapter TX and VCC disconnected. [EKT's example](https://developers.ekt-digital.com/development/connection/) uses 115200 baud, 8N1, no flow control on a different box. Treat that as a starting hypothesis.
 
-## PulseView quick start
+## microSD activity at power-up
+
+The [microSD measurement guide in German](microsd.md) and [annotated board photo](../images/P510_microSD_Messhilfe.png) cover two cold starts with and without a card. TP24 is confirmed ground. **Pads E and G are candidates for CLK and CMD.** Verify continuity to card contacts 5 and 3 with an unpowered passive breakout and check the signal levels before attaching the analyzer.
+
+The [SD-mode setup](../pulseview/P510_microSD.pvs) assigns D0 to CLK and D1 to CMD. Set **12 MHz, 100 million samples, no trigger** on the analyzer. To try the decoder offline, save the [synthetic recording](../pulseview/examples/P510_microSD_Demo.sr) and [matching setup](../pulseview/examples/P510_microSD_Demo.pvs) in the same folder and open the recording. Expect CMD0, CMD8, CMD55 and ACMD41. We have no hardware capture yet. A block read alone would leave the kernel source unresolved.
+
+## UART quick start in PulseView
 
 The [measurement guide](uart.md), [PulseView walkthrough](pulseview.md) and [printable worksheet](../measurements/P510_PulseView.pdf) cover the eight-channel, 24 MHz USB logic analyzer. The following settings are starting points for a passive capture.
 

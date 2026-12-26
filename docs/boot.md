@@ -1,6 +1,6 @@
 # Woran erkennen wir einen Linux-Start von microSD?
 
-[Zur Übersicht](../README.md) · [Quellenanalyse](Ocilion_P510_Quellenanalyse.md) · [Messplan](uart.md)
+[Zur Übersicht](../README.md) · [Quellenanalyse](Ocilion_P510_Quellenanalyse.md) · [microSD messen](microsd.md) · [UART-Messplan](uart.md)
 
 ## Stand der Recherche
 
@@ -10,10 +10,11 @@ Die Suche umfasste `Ocilion P510`, `M-net TVplus P510`, `STB-P510/220`, `EKT DIN
 
 [M-net, Seite 6](https://www.m-net.de/fileadmin/Service/Downloads/Konfigurationsanleitungen___Handbuecher/Handbuch_M-net_TVplus-Box_Modell_P510.pdf#page=6) ordnet den microSD-Slot dem Service bzw. der Verwendung auf Anweisung des Netzbetreibers zu und weist auf mögliche Auswirkungen angeschlossener Medien hin. Der genaue Zweck des Slots im frühen Startablauf bleibt offen.
 
-## Was würde ein Bootlog belegen?
+## Was belegen Messung und Bootlog?
 
 | Beobachtung | Aussage | Was noch zu prüfen ist |
 |---|---|---|
+| [Mitschnitt am externen Slot](microsd.md) zeigt CMD17 oder CMD18 | Der Host fordert einen oder mehrere Blöcke von der Karte an. | Wer fordert sie an, gelingt die Übertragung und was enthalten die Blöcke? |
 | Linux meldet einen SD-Controller oder ein `mmcblk`-Gerät | Der Kernel kennt ein Speichergerät. | Welcher Controller gehört zur externen Karte? |
 | Das Root-Dateisystem liegt auf der Karte | Linux nutzt die Karte für sein Dateisystem. | Der Kernel könnte vom internen Speicher stammen. |
 | Eine frühe Meldung erwähnt MMC, SD oder Update-Dateien | Die Firmware prüft ein Medium oder eine Datei. | MMC kann auch internen eMMC-Speicher bezeichnen. Eine Dateisuche ist noch kein Start. |
